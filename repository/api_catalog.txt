@@ -1,0 +1,2405 @@
+# Catálogo de APIs
+
+Este catálogo contém todas as APIs identificadas nos repositórios.
+
+---
+
+# Angular_lousa.tldr.json
+
+**Descrição Original**: API para Angular_lousa.tldr.json com 2 endpoints (GET)
+
+**Propósito Gemini**: A API Angular_lousa.tldr.json provê acesso a recursos relacionados a um projeto ou aplicação Angular, provavelmente um quadro digital ou similar ('lousa').  Ela separa os dados em duas categorias principais: documentos e assets (recursos). O propósito é fornecer uma forma simples e eficiente de recuperar estes dois tipos de informações.
+
+**Categoria**: dados
+
+**Palavras-chave**: Angular, API, lousa, documentos, assets, recursos, GET
+
+**Funcionalidades**:
+- Retornar documentos via endpoint GET /document: Este endpoint permite a recuperação de documentos relacionados ao aplicativo. O formato dos documentos não é especificado, podendo ser texto, HTML, JSON ou outro formato. A estrutura e o conteúdo são definidos internamente pela aplicação Angular.
+- Retornar assets (recursos) via endpoint GET /assets: Este endpoint permite a recuperação de recursos (assets) como imagens, arquivos CSS, Javascript ou outros arquivos estáticos utilizados pela aplicação Angular.  A resposta provavelmente indica o caminho ou dados binários dos arquivos.
+
+**Casos de Uso**:
+- Recuperar conteúdo de um quadro digital ou aplicativo similar para exibição no frontend.
+- Carregar recursos estáticos (imagens, scripts) para renderizar a interface do usuário do aplicativo Angular.
+
+**Complexidade**: baixa
+
+## Endpoints
+
+### GET /document
+
+Endpoint para document
+
+### GET /assets
+
+Endpoint para assets
+
+
+---
+
+# 02-trabalhando-com-typescript
+
+**Descrição Original**: API para 02-trabalhando-com-typescript com 5 endpoints (GET)
+
+**Propósito Gemini**: A API `02-trabalhando-com-typescript` tem como propósito principal fornecer informações de metadados sobre um projeto ou pacote específico, provavelmente um projeto Node.js gerenciado com npm ou yarn.  Os endpoints retornam informações essenciais, como nome do projeto, versão, versão do lockfile, dependências e pacotes incluídos.
+
+**Categoria**: outro
+
+**Palavras-chave**: metadados, npm, yarn, node.js, projeto, pacote, versão, dependências
+
+**Funcionalidades**:
+- Retornar o nome do projeto através do endpoint `/name`.
+- Retornar a versão do projeto através do endpoint `/version`.
+- Retornar a versão do lockfile (package-lock.json ou yarn.lock) através do endpoint `/lockfileVersion`.
+- Retornar uma lista das dependências (requires) do projeto através do endpoint `/requires`.
+- Retornar uma lista dos pacotes incluídos no projeto através do endpoint `/packages`.
+
+**Casos de Uso**:
+- Exibir informações de versão de um projeto em um dashboard.
+- Validar a compatibilidade de versões entre projetos.
+- Gerar relatórios sobre as dependências de um projeto.
+- Automatizar processos de build que requerem informações sobre as versões e dependências.
+
+**Complexidade**: baixa
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /lockfileVersion
+
+Endpoint para lockfileVersion
+
+### GET /requires
+
+Endpoint para requires
+
+### GET /packages
+
+Endpoint para packages
+
+
+---
+
+# 02-trabalhando-com-typescript
+
+**Descrição Original**: API para 02-trabalhando-com-typescript com 9 endpoints (GET)
+
+**Propósito Gemini**: Esta API, aparentemente criada para fins educacionais ou demonstrativos relacionados ao aprendizado de TypeScript, fornece informações sobre um projeto ou pacote específico.  Ela expõe dados descritivos sobre o projeto, como nome, versão, scripts, palavras-chave, autor, licença, descrição e dependências de desenvolvimento.  Seu objetivo principal é servir como um exemplo prático de como criar uma API REST simples em TypeScript, expondo diferentes tipos de dados através de endpoints separados.
+
+**Categoria**: outro
+
+**Palavras-chave**: TypeScript, API, REST, informações do projeto, metadata, demonstrativo, tutorial
+
+**Funcionalidades**:
+- Retorna o nome do projeto através do endpoint `/name`.
+- Retorna a versão do projeto através do endpoint `/version`.
+- Retorna informações gerais (ainda não especificadas) do projeto através do endpoint `/main`.
+- Retorna a lista de scripts do projeto (provavelmente scripts npm) através do endpoint `/scripts`.
+- Retorna as palavras-chave do projeto (utilizadas para busca e classificação) através do endpoint `/keywords`.
+- Retorna o nome do autor do projeto através do endpoint `/author`.
+- Retorna a licença do projeto através do endpoint `/license`.
+- Retorna uma descrição detalhada do projeto através do endpoint `/description`.
+- Retorna a lista de dependências de desenvolvimento do projeto através do endpoint `/devDependencies`.
+
+**Casos de Uso**:
+- Exemplificação de conceitos de desenvolvimento em TypeScript.
+- Demonstração de criação de uma API REST simples.
+- Acesso rápido a metadados de um projeto específico.
+
+**Complexidade**: baixa
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /main
+
+Endpoint para main
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /keywords
+
+Endpoint para keywords
+
+### GET /author
+
+Endpoint para author
+
+### GET /license
+
+Endpoint para license
+
+### GET /description
+
+Endpoint para description
+
+### GET /devDependencies
+
+Endpoint para devDependencies
+
+
+---
+
+# api-mobile-connect_auth_data.json
+
+**Descrição Original**: API para api-mobile-connect_auth_data.json com 4 endpoints (GET)
+
+**Propósito Gemini**: A API `api-mobile-connect_auth_data.json` aparentemente fornece dados relacionados à autenticação e performance de um aplicativo móvel.  Seu propósito principal é disponibilizar informações de status, erros e dados de desempenho, possivelmente para monitoramento, debugging ou análise de uso.
+
+**Categoria**: autenticação
+
+**Palavras-chave**: autenticação, mobile, monitoramento, performance, erro, token, debug, dados
+
+**Funcionalidades**:
+- Retornar informações sobre a solução em `/solution`.  O conteúdo exato deste endpoint é desconhecido, mas pode incluir detalhes sobre a versão do aplicativo, configuração ou outros metadados relevantes.
+- Retornar um token antigo (provavelmente inválido) em `/old_token`. Isso pode ser útil para fins de comparação, logs de auditoria ou para rastrear tokens expirados.
+- Retornar informações de erro em `/error`.  Este endpoint provavelmente fornece detalhes sobre erros ocorridos no aplicativo móvel, facilitando o diagnóstico e resolução de problemas.
+- Retornar métricas de performance em `/performance`. Este endpoint pode fornecer informações como tempos de resposta, taxas de sucesso, uso de recursos, etc., para monitorar a saúde e desempenho do aplicativo.
+
+**Casos de Uso**:
+- Monitorar a performance e estabilidade do aplicativo móvel.
+- Diagnosticar e resolver problemas de autenticação e erros no aplicativo.
+- Analisar o uso do aplicativo e identificar áreas de melhoria.
+- Auditar o uso de tokens de autenticação.
+
+**Complexidade**: baixa
+
+## Endpoints
+
+### GET /solution
+
+Endpoint para solution
+
+### GET /old_token
+
+Endpoint para old_token
+
+### GET /error
+
+Endpoint para error
+
+### GET /performance
+
+Endpoint para performance
+
+
+---
+
+# base_exercicio_css_in_js_.eslintrc.json
+
+**Descrição Original**: API para base_exercicio_css_in_js_.eslintrc.json com 8 endpoints (GET)
+
+**Propósito Gemini**: Esta API não é uma API no sentido tradicional de prover serviços web com endpoints para interação.  O nome `base_exercicio_css_in_js_.eslintrc.json` sugere que se trata de um arquivo de configuração para o linter ESLint, usado em desenvolvimento de software JavaScript.  Os 'endpoints' referidos são, na verdade, as propriedades deste arquivo de configuração, que especificam regras de estilo e análise de código.  A API, portanto, não tem o propósito de prover serviços, mas sim de definir as configurações de estilo e análise de código para um projeto JavaScript.
+
+**Categoria**: outro
+
+**Palavras-chave**: ESLint, linter, JavaScript, configuração, código de estilo, análise de código, JSON
+
+**Funcionalidades**:
+- Retornar as configurações de ambiente (`env`) para o ESLint, definindo quais ambientes (browser, node, etc.) o código deve ser analisado.
+- Retornar as configurações de extensão (`extends`) para o ESLint, indicando quais configurações predefinidas (ex: Airbnb, Standard) devem ser usadas.
+- Retornar as configurações de sobrescrita (`overrides`) para o ESLint, permitindo a definição de regras específicas para arquivos ou diretórios.
+- Retornar as configurações do analisador (`parser`) para o ESLint, especificando qual analisador (ex: Babel-eslint) deve ser usado.
+- Retornar as configurações de opções do analisador (`parserOptions`) para o ESLint, incluindo opções como ecmaVersion e sourceType.
+- Retornar as configurações de plugins (`plugins`) para o ESLint, especificando quais plugins devem ser usados para adicionar funcionalidades.
+- Retornar as configurações de regras (`rules`) para o ESLint, definindo o nível de severidade para cada regra de estilo (ex: 'no-console', 'indent').
+- Retornar as configurações de ajustes (`settings`) para o ESLint, definindo configurações globais para plugins.
+
+**Casos de Uso**:
+- Definir um padrão consistente de codificação em um projeto JavaScript.
+- Identificar erros e problemas de estilo no código JavaScript.
+- Melhorar a legibilidade e a manutenção do código JavaScript.
+- Forçar a adoção de melhores práticas de programação em JavaScript.
+
+**Complexidade**: baixa
+
+## Endpoints
+
+### GET /env
+
+Endpoint para env
+
+### GET /extends
+
+Endpoint para extends
+
+### GET /overrides
+
+Endpoint para overrides
+
+### GET /parser
+
+Endpoint para parser
+
+### GET /parserOptions
+
+Endpoint para parserOptions
+
+### GET /plugins
+
+Endpoint para plugins
+
+### GET /rules
+
+Endpoint para rules
+
+### GET /settings
+
+Endpoint para settings
+
+
+---
+
+# Create React App Sample
+
+**Descrição Original**: API para Create React App Sample com 7 endpoints (GET)
+
+**Propósito Gemini**: Esta API, denominada 'Create React App Sample', provê um conjunto de endpoints de leitura (GET) que retornam informações de configuração para um aplicativo web, provavelmente construído com o Create React App.  Seu objetivo principal é fornecer dados essenciais para a configuração de um aplicativo PWA (Progressive Web App), permitindo que um cliente acesse esses metadados de forma individualizada através de diferentes endpoints.
+
+**Categoria**: outro
+
+**Palavras-chave**: Create React App, PWA, Progressive Web App, metadados, configuração, API REST, GET
+
+**Funcionalidades**:
+- Retorna o nome abreviado (short_name) do aplicativo web.
+- Retorna o nome completo (name) do aplicativo web.
+- Retorna um array de ícones (icons) para o aplicativo, incluindo URLs e dimensões.
+- Retorna a URL de inicialização (start_url) do aplicativo web.
+- Retorna a configuração de exibição (display) para o aplicativo web (por exemplo, 'standalone', 'fullscreen', etc.).
+- Retorna a cor do tema (theme_color) do aplicativo web.
+- Retorna a cor de fundo (background_color) do aplicativo web.
+
+**Casos de Uso**:
+- Recuperar informações para configurar o ícone do aplicativo em um sistema operacional.
+- Obter dados para implementar funcionalidades de PWA em um aplicativo.
+- Utilizar os dados para gerar um arquivo manifest.json dinamicamente.
+- Preencher um formulário de configuração com os metadados do aplicativo.
+
+**Complexidade**: baixa
+
+## Endpoints
+
+### GET /short_name
+
+Endpoint para short_name
+
+### GET /name
+
+Endpoint para name
+
+### GET /icons
+
+Endpoint para icons
+
+### GET /start_url
+
+Endpoint para start_url
+
+### GET /display
+
+Endpoint para display
+
+### GET /theme_color
+
+Endpoint para theme_color
+
+### GET /background_color
+
+Endpoint para background_color
+
+
+---
+
+# ebac-jobs
+
+**Descrição Original**: API para ebac-jobs com 5 endpoints (GET)
+
+**Propósito Gemini**: A API `ebac-jobs` fornece informações de metadados sobre um projeto ou aplicação, especificamente detalhes sobre seu nome, versão, versão do lockfile, dependências e pacotes incluídos.  Seu objetivo principal é disponibilizar informações essenciais para gerenciamento e monitoramento do projeto.
+
+**Categoria**: outro
+
+**Palavras-chave**: metadados, informações, projeto, versão, dependências, pacotes, lockfile, gerenciamento
+
+**Funcionalidades**:
+- Retorna o nome do projeto através do endpoint `/name`.
+- Retorna a versão do projeto através do endpoint `/version`.
+- Retorna a versão do lockfile (provavelmente de gerenciamento de dependências como npm ou yarn) através do endpoint `/lockfileVersion`.
+- Retorna uma lista das dependências do projeto (requires) através do endpoint `/requires`.
+- Retorna uma lista dos pacotes incluídos no projeto através do endpoint `/packages`.
+
+**Casos de Uso**:
+- Exibir informações do projeto em um painel de monitoramento.
+- Verificar a compatibilidade de versões entre diferentes ambientes ou deployments.
+- Automatizar a instalação e configuração do projeto baseado nas informações fornecidas.
+- Gerar documentação do projeto automaticamente.
+- Integrar com sistemas de CI/CD para monitorar dependências e versões.
+
+**Complexidade**: baixa
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /lockfileVersion
+
+Endpoint para lockfileVersion
+
+### GET /requires
+
+Endpoint para requires
+
+### GET /packages
+
+Endpoint para packages
+
+
+---
+
+# ebac-jobs
+
+**Descrição Original**: API para ebac-jobs com 8 endpoints (GET)
+
+**Propósito Gemini**: API para ebac-jobs
+
+**Categoria**: outro
+
+**Palavras-chave**: ebac-jobs
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a ebac-jobs
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /private
+
+Endpoint para private
+
+### GET /dependencies
+
+Endpoint para dependencies
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /eslintConfig
+
+Endpoint para eslintConfig
+
+### GET /browserslist
+
+Endpoint para browserslist
+
+### GET /devDependencies
+
+Endpoint para devDependencies
+
+
+---
+
+# base_exercicio_css_in_js_settings.json
+
+**Descrição Original**: API para base_exercicio_css_in_js_settings.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para base_exercicio_css_in_js_settings.json
+
+**Categoria**: outro
+
+**Palavras-chave**: base_exercicio_css_in_js_settings.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a base_exercicio_css_in_js_settings.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /editor.formatOnSave
+
+Endpoint para editor.formatOnSave
+
+### GET /editor.codeActionsOnSave
+
+Endpoint para editor.codeActionsOnSave
+
+
+---
+
+# base_exercicio_css_in_js_tsconfig.json
+
+**Descrição Original**: API para base_exercicio_css_in_js_tsconfig.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para base_exercicio_css_in_js_tsconfig.json
+
+**Categoria**: outro
+
+**Palavras-chave**: base_exercicio_css_in_js_tsconfig.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a base_exercicio_css_in_js_tsconfig.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /compilerOptions
+
+Endpoint para compilerOptions
+
+### GET /include
+
+Endpoint para include
+
+
+---
+
+# Create React App Sample
+
+**Descrição Original**: API para Create React App Sample com 7 endpoints (GET)
+
+**Propósito Gemini**: Esta API fornece informações de metadados para uma aplicação web, provavelmente um Progressive Web App (PWA), construída com Create React App.  Ela expõe dados configurados para o manifesto da aplicação, permitindo que outros sistemas ou browsers acessem informações essenciais para o funcionamento e visualização corretos do PWA. Esses dados são geralmente usados para definir como a aplicação se comporta e como é exibida quando adicionada à tela inicial de um dispositivo móvel ou quando instalada como um aplicativo.
+
+**Categoria**: outro
+
+**Palavras-chave**: PWA, Progressive Web App, metadados, manifest, Create React App, aplicativo web, configurações, icons, start_url, theme_color, background_color
+
+**Funcionalidades**:
+- Retorna o 'short_name' do aplicativo, um nome curto utilizado para exibição em interfaces de usuário.
+- Retorna o 'name' completo do aplicativo.
+- Retorna uma lista de ícones ('icons') para o aplicativo, com diferentes tamanhos e resoluções.
+- Retorna a 'start_url', a URL que deve ser usada para iniciar o aplicativo.
+- Retorna o 'display' mode, especificando como o aplicativo deve ser exibido (por exemplo, 'standalone', 'minimal-ui', 'fullscreen').
+- Retorna a 'theme_color', a cor do tema do aplicativo, usada em diversas interfaces do browser.
+- Retorna a 'background_color', a cor de fundo do aplicativo, usada principalmente durante o carregamento.
+
+**Casos de Uso**:
+- Integração com serviços de instalação de PWAs em sistemas operacionais.
+- Exibição de informações do aplicativo em lojas de aplicativos (se compatível).
+- Utilização por frameworks de desenvolvimento para configurar dinamicamente as propriedades do manifesto.
+- Acesso programático às propriedades do aplicativo para fins de teste ou monitoramento.
+
+**Complexidade**: baixa
+
+## Endpoints
+
+### GET /short_name
+
+Endpoint para short_name
+
+### GET /name
+
+Endpoint para name
+
+### GET /icons
+
+Endpoint para icons
+
+### GET /start_url
+
+Endpoint para start_url
+
+### GET /display
+
+Endpoint para display
+
+### GET /theme_color
+
+Endpoint para theme_color
+
+### GET /background_color
+
+Endpoint para background_color
+
+
+---
+
+# exercicio_rtl
+
+**Descrição Original**: API para exercicio_rtl com 5 endpoints (GET)
+
+**Propósito Gemini**: API para exercicio_rtl
+
+**Categoria**: outro
+
+**Palavras-chave**: exercicio_rtl
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a exercicio_rtl
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /lockfileVersion
+
+Endpoint para lockfileVersion
+
+### GET /requires
+
+Endpoint para requires
+
+### GET /packages
+
+Endpoint para packages
+
+
+---
+
+# exercicio_rtl
+
+**Descrição Original**: API para exercicio_rtl com 7 endpoints (GET)
+
+**Propósito Gemini**: API para exercicio_rtl
+
+**Categoria**: outro
+
+**Palavras-chave**: exercicio_rtl
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a exercicio_rtl
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /private
+
+Endpoint para private
+
+### GET /dependencies
+
+Endpoint para dependencies
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /eslintConfig
+
+Endpoint para eslintConfig
+
+### GET /browserslist
+
+Endpoint para browserslist
+
+
+---
+
+# ebac_exercicio_rtl_tsconfig.json
+
+**Descrição Original**: API para ebac_exercicio_rtl_tsconfig.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para ebac_exercicio_rtl_tsconfig.json
+
+**Categoria**: outro
+
+**Palavras-chave**: ebac_exercicio_rtl_tsconfig.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a ebac_exercicio_rtl_tsconfig.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /compilerOptions
+
+Endpoint para compilerOptions
+
+### GET /include
+
+Endpoint para include
+
+
+---
+
+# ebac_sports_.eslintrc.json
+
+**Descrição Original**: API para ebac_sports_.eslintrc.json com 8 endpoints (GET)
+
+**Propósito Gemini**: API para ebac_sports_.eslintrc.json
+
+**Categoria**: outro
+
+**Palavras-chave**: ebac_sports_.eslintrc.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a ebac_sports_.eslintrc.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /env
+
+Endpoint para env
+
+### GET /extends
+
+Endpoint para extends
+
+### GET /overrides
+
+Endpoint para overrides
+
+### GET /parser
+
+Endpoint para parser
+
+### GET /parserOptions
+
+Endpoint para parserOptions
+
+### GET /plugins
+
+Endpoint para plugins
+
+### GET /rules
+
+Endpoint para rules
+
+### GET /settings
+
+Endpoint para settings
+
+
+---
+
+# Create React App Sample
+
+**Descrição Original**: API para Create React App Sample com 7 endpoints (GET)
+
+**Propósito Gemini**: API para Create React App Sample
+
+**Categoria**: outro
+
+**Palavras-chave**: create, react, sample
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a Create React App Sample
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /short_name
+
+Endpoint para short_name
+
+### GET /name
+
+Endpoint para name
+
+### GET /icons
+
+Endpoint para icons
+
+### GET /start_url
+
+Endpoint para start_url
+
+### GET /display
+
+Endpoint para display
+
+### GET /theme_color
+
+Endpoint para theme_color
+
+### GET /background_color
+
+Endpoint para background_color
+
+
+---
+
+# loja
+
+**Descrição Original**: API para loja com 5 endpoints (GET)
+
+**Propósito Gemini**: API para loja
+
+**Categoria**: outro
+
+**Palavras-chave**: loja
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a loja
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /lockfileVersion
+
+Endpoint para lockfileVersion
+
+### GET /requires
+
+Endpoint para requires
+
+### GET /packages
+
+Endpoint para packages
+
+
+---
+
+# loja
+
+**Descrição Original**: API para loja com 8 endpoints (GET)
+
+**Propósito Gemini**: API para loja
+
+**Categoria**: outro
+
+**Palavras-chave**: loja
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a loja
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /private
+
+Endpoint para private
+
+### GET /dependencies
+
+Endpoint para dependencies
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /eslintConfig
+
+Endpoint para eslintConfig
+
+### GET /browserslist
+
+Endpoint para browserslist
+
+### GET /devDependencies
+
+Endpoint para devDependencies
+
+
+---
+
+# ebac_sports_settings.json
+
+**Descrição Original**: API para ebac_sports_settings.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para ebac_sports_settings.json
+
+**Categoria**: outro
+
+**Palavras-chave**: ebac_sports_settings.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a ebac_sports_settings.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /editor.formatOnSave
+
+Endpoint para editor.formatOnSave
+
+### GET /editor.codeActionsOnSave
+
+Endpoint para editor.codeActionsOnSave
+
+
+---
+
+# ebac_sports_tsconfig.json
+
+**Descrição Original**: API para ebac_sports_tsconfig.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para ebac_sports_tsconfig.json
+
+**Categoria**: outro
+
+**Palavras-chave**: ebac_sports_tsconfig.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a ebac_sports_tsconfig.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /compilerOptions
+
+Endpoint para compilerOptions
+
+### GET /include
+
+Endpoint para include
+
+
+---
+
+# ecommerce-games_.eslintrc.json
+
+**Descrição Original**: API para ecommerce-games_.eslintrc.json com 7 endpoints (GET)
+
+**Propósito Gemini**: API para ecommerce-games_.eslintrc.json
+
+**Categoria**: outro
+
+**Palavras-chave**: ecommerce-games_.eslintrc.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a ecommerce-games_.eslintrc.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /env
+
+Endpoint para env
+
+### GET /extends
+
+Endpoint para extends
+
+### GET /parser
+
+Endpoint para parser
+
+### GET /parserOptions
+
+Endpoint para parserOptions
+
+### GET /plugins
+
+Endpoint para plugins
+
+### GET /rules
+
+Endpoint para rules
+
+### GET /settings
+
+Endpoint para settings
+
+
+---
+
+# ecommerce-react
+
+**Descrição Original**: API para ecommerce-react com 8 endpoints (GET)
+
+**Propósito Gemini**: API para ecommerce-react
+
+**Categoria**: outro
+
+**Palavras-chave**: ecommerce-react
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a ecommerce-react
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /private
+
+Endpoint para private
+
+### GET /dependencies
+
+Endpoint para dependencies
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /eslintConfig
+
+Endpoint para eslintConfig
+
+### GET /browserslist
+
+Endpoint para browserslist
+
+### GET /devDependencies
+
+Endpoint para devDependencies
+
+
+---
+
+# ecommerce-games_settings.json
+
+**Descrição Original**: API para ecommerce-games_settings.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para ecommerce-games_settings.json
+
+**Categoria**: outro
+
+**Palavras-chave**: ecommerce-games_settings.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a ecommerce-games_settings.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /editor.formatOnSave
+
+Endpoint para editor.formatOnSave
+
+### GET /editor.codeActionsOnSave
+
+Endpoint para editor.codeActionsOnSave
+
+
+---
+
+# ecommerce-games_tsconfig.json
+
+**Descrição Original**: API para ecommerce-games_tsconfig.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para ecommerce-games_tsconfig.json
+
+**Categoria**: outro
+
+**Palavras-chave**: ecommerce-games_tsconfig.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a ecommerce-games_tsconfig.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /compilerOptions
+
+Endpoint para compilerOptions
+
+### GET /include
+
+Endpoint para include
+
+
+---
+
+# Create React App Sample
+
+**Descrição Original**: API para Create React App Sample com 7 endpoints (GET)
+
+**Propósito Gemini**: Esta API fornece informações de metadados para uma aplicação web, provavelmente um Progressive Web App (PWA), construída com Create React App.  Ela expõe dados essenciais para o funcionamento e a configuração da aplicação em diferentes contextos, como a integração com o sistema operacional e navegadores.
+
+**Categoria**: outro
+
+**Palavras-chave**: PWA, Progressive Web App, metadados, Create React App, configurações, ícones, manifest
+
+**Funcionalidades**:
+- Retorna o nome curto da aplicação web (GET /short_name).
+- Retorna o nome completo da aplicação web (GET /name).
+- Retorna um array de ícones da aplicação, provavelmente com diferentes tamanhos e resoluções (GET /icons).
+- Retorna a URL de inicialização da aplicação web (GET /start_url).
+- Retorna as configurações de exibição da aplicação, como a orientação do ecrã (GET /display).
+- Retorna a cor do tema da aplicação (GET /theme_color).
+- Retorna a cor de fundo da aplicação (GET /background_color).
+
+**Casos de Uso**:
+- Integração com sistemas operacionais para exibir informações da aplicação (nome, ícones) corretamente.
+- Configuração de launchers e atalhos na tela inicial do dispositivo.
+- Personalização da aparência da aplicação (cores de tema e fundo).
+- Indicação de como a aplicação deve ser exibida (tela cheia, etc.)
+- Fornecimento de dados para o arquivo manifest.json do PWA.
+
+**Complexidade**: baixa
+
+## Endpoints
+
+### GET /short_name
+
+Endpoint para short_name
+
+### GET /name
+
+Endpoint para name
+
+### GET /icons
+
+Endpoint para icons
+
+### GET /start_url
+
+Endpoint para start_url
+
+### GET /display
+
+Endpoint para display
+
+### GET /theme_color
+
+Endpoint para theme_color
+
+### GET /background_color
+
+Endpoint para background_color
+
+
+---
+
+# efood
+
+**Descrição Original**: API para efood com 5 endpoints (GET)
+
+**Propósito Gemini**: API para efood
+
+**Categoria**: outro
+
+**Palavras-chave**: efood
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a efood
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /lockfileVersion
+
+Endpoint para lockfileVersion
+
+### GET /requires
+
+Endpoint para requires
+
+### GET /packages
+
+Endpoint para packages
+
+
+---
+
+# efood
+
+**Descrição Original**: API para efood com 8 endpoints (GET)
+
+**Propósito Gemini**: API para efood
+
+**Categoria**: outro
+
+**Palavras-chave**: efood
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a efood
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /private
+
+Endpoint para private
+
+### GET /dependencies
+
+Endpoint para dependencies
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /eslintConfig
+
+Endpoint para eslintConfig
+
+### GET /browserslist
+
+Endpoint para browserslist
+
+### GET /devDependencies
+
+Endpoint para devDependencies
+
+
+---
+
+# efood_tsconfig.json
+
+**Descrição Original**: API para efood_tsconfig.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para efood_tsconfig.json
+
+**Categoria**: outro
+
+**Palavras-chave**: efood_tsconfig.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a efood_tsconfig.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /compilerOptions
+
+Endpoint para compilerOptions
+
+### GET /include
+
+Endpoint para include
+
+
+---
+
+# Using fixtures to represent data
+
+**Descrição Original**: API para Using fixtures to represent data com 3 endpoints (GET)
+
+**Propósito Gemini**: API para Using fixtures to represent data
+
+**Categoria**: outro
+
+**Palavras-chave**: using, fixtures, represent, data
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a Using fixtures to represent data
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /email
+
+Endpoint para email
+
+### GET /body
+
+Endpoint para body
+
+
+---
+
+# java-fullstack-ebac_extensions.json
+
+**Descrição Original**: API para java-fullstack-ebac_extensions.json com 1 endpoints (GET)
+
+**Propósito Gemini**: API para java-fullstack-ebac_extensions.json
+
+**Categoria**: outro
+
+**Palavras-chave**: java-fullstack-ebac_extensions.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a java-fullstack-ebac_extensions.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /recommendations
+
+Endpoint para recommendations
+
+
+---
+
+# java-fullstack-ebac_launch.json
+
+**Descrição Original**: API para java-fullstack-ebac_launch.json com 1 endpoints (GET)
+
+**Propósito Gemini**: API para java-fullstack-ebac_launch.json
+
+**Categoria**: outro
+
+**Palavras-chave**: java-fullstack-ebac_launch.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a java-fullstack-ebac_launch.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /configurations
+
+Endpoint para configurations
+
+
+---
+
+# Create React App Sample
+
+**Descrição Original**: API para Create React App Sample com 7 endpoints (GET)
+
+**Propósito Gemini**: API para Create React App Sample
+
+**Categoria**: outro
+
+**Palavras-chave**: create, react, sample
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a Create React App Sample
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /short_name
+
+Endpoint para short_name
+
+### GET /name
+
+Endpoint para name
+
+### GET /icons
+
+Endpoint para icons
+
+### GET /start_url
+
+Endpoint para start_url
+
+### GET /display
+
+Endpoint para display
+
+### GET /theme_color
+
+Endpoint para theme_color
+
+### GET /background_color
+
+Endpoint para background_color
+
+
+---
+
+# testes-cypress
+
+**Descrição Original**: API para testes-cypress com 5 endpoints (GET)
+
+**Propósito Gemini**: API para testes-cypress
+
+**Categoria**: outro
+
+**Palavras-chave**: testes-cypress
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a testes-cypress
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /lockfileVersion
+
+Endpoint para lockfileVersion
+
+### GET /requires
+
+Endpoint para requires
+
+### GET /packages
+
+Endpoint para packages
+
+
+---
+
+# testes-cypress
+
+**Descrição Original**: API para testes-cypress com 9 endpoints (GET)
+
+**Propósito Gemini**: API para testes-cypress
+
+**Categoria**: outro
+
+**Palavras-chave**: testes-cypress
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a testes-cypress
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /description
+
+Endpoint para description
+
+### GET /main
+
+Endpoint para main
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /keywords
+
+Endpoint para keywords
+
+### GET /author
+
+Endpoint para author
+
+### GET /license
+
+Endpoint para license
+
+### GET /devDependencies
+
+Endpoint para devDependencies
+
+
+---
+
+# java-fullstack-ebac_sharp.config.json
+
+**Descrição Original**: API para java-fullstack-ebac_sharp.config.json com 1 endpoints (GET)
+
+**Propósito Gemini**: API para java-fullstack-ebac_sharp.config.json
+
+**Categoria**: outro
+
+**Palavras-chave**: java-fullstack-ebac_sharp.config.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a java-fullstack-ebac_sharp.config.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /png
+
+Endpoint para png
+
+
+---
+
+# java-fullstack-ebac_tsconfig.json
+
+**Descrição Original**: API para java-fullstack-ebac_tsconfig.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para java-fullstack-ebac_tsconfig.json
+
+**Categoria**: outro
+
+**Palavras-chave**: java-fullstack-ebac_tsconfig.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a java-fullstack-ebac_tsconfig.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /compilerOptions
+
+Endpoint para compilerOptions
+
+### GET /include
+
+Endpoint para include
+
+
+---
+
+# lista-de-contatos_.eslintrc.json
+
+**Descrição Original**: API para lista-de-contatos_.eslintrc.json com 8 endpoints (GET)
+
+**Propósito Gemini**: API para lista-de-contatos_.eslintrc.json
+
+**Categoria**: outro
+
+**Palavras-chave**: lista-de-contatos_.eslintrc.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a lista-de-contatos_.eslintrc.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /env
+
+Endpoint para env
+
+### GET /extends
+
+Endpoint para extends
+
+### GET /overrides
+
+Endpoint para overrides
+
+### GET /parser
+
+Endpoint para parser
+
+### GET /parserOptions
+
+Endpoint para parserOptions
+
+### GET /plugins
+
+Endpoint para plugins
+
+### GET /rules
+
+Endpoint para rules
+
+### GET /settings
+
+Endpoint para settings
+
+
+---
+
+# lista-de-contatos_coverage-final.json
+
+**Descrição Original**: API para lista-de-contatos_coverage-final.json com 30 endpoints (GET)
+
+**Propósito Gemini**: API para lista-de-contatos_coverage-final.json
+
+**Categoria**: outro
+
+**Palavras-chave**: lista-de-contatos_coverage-final.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a lista-de-contatos_coverage-final.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET C:\projetos\list-contacts\src\components\Button\ButtonCircle.tsx
+
+### GET C:\projetos\list-contacts\src\components\Button\ButtonIcon.tsx
+
+### GET C:\projetos\list-contacts\src\components\Button\ButtonLabel.tsx
+
+### GET C:\projetos\list-contacts\src\components\Button\ButtonPrimary.tsx
+
+### GET C:\projetos\list-contacts\src\components\Button\ButtonSecondary.tsx
+
+### GET C:\projetos\list-contacts\src\components\Button\index.tsx
+
+### GET C:\projetos\list-contacts\src\components\Button\styles.ts
+
+### GET C:\projetos\list-contacts\src\components\Contact\index.tsx
+
+### GET C:\projetos\list-contacts\src\components\Contact\styles.ts
+
+### GET C:\projetos\list-contacts\src\components\Footer\Footer.tsx
+
+### GET C:\projetos\list-contacts\src\components\Footer\styles.ts
+
+### GET C:\projetos\list-contacts\src\components\Form\index.tsx
+
+### GET C:\projetos\list-contacts\src\components\Form\styles.ts
+
+### GET C:\projetos\list-contacts\src\components\InputGroup\index.tsx
+
+### GET C:\projetos\list-contacts\src\components\InputGroup\styles.ts
+
+### GET C:\projetos\list-contacts\src\components\ListContacts\index.tsx
+
+### GET C:\projetos\list-contacts\src\components\ListContacts\styles.ts
+
+### GET C:\projetos\list-contacts\src\components\ListContactsControls\index.tsx
+
+### GET C:\projetos\list-contacts\src\components\ListContactsControls\styles.ts
+
+### GET C:\projetos\list-contacts\src\components\PopupComfirm\index.tsx
+
+### GET C:\projetos\list-contacts\src\components\PopupComfirm\styles.ts
+
+### GET C:\projetos\list-contacts\src\pages\ContactProfile\index.tsx
+
+### GET C:\projetos\list-contacts\src\pages\ContactProfile\styles.ts
+
+### GET C:\projetos\list-contacts\src\store\index.ts
+
+### GET C:\projetos\list-contacts\src\store\reducers\contacts.ts
+
+### GET C:\projetos\list-contacts\src\store\reducers\popup.ts
+
+### GET C:\projetos\list-contacts\src\styles\index.ts
+
+### GET C:\projetos\list-contacts\src\utils\image.ts
+
+### GET C:\projetos\list-contacts\src\utils\tests-redux.tsx
+
+### GET C:\projetos\list-contacts\src\utils\validate-form.ts
+
+
+---
+
+# list-contacts
+
+**Descrição Original**: API para list-contacts com 5 endpoints (GET)
+
+**Propósito Gemini**: API para list-contacts
+
+**Categoria**: outro
+
+**Palavras-chave**: list-contacts
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a list-contacts
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /lockfileVersion
+
+Endpoint para lockfileVersion
+
+### GET /requires
+
+Endpoint para requires
+
+### GET /packages
+
+Endpoint para packages
+
+
+---
+
+# list-contacts
+
+**Descrição Original**: API para list-contacts com 7 endpoints (GET)
+
+**Propósito Gemini**: API para list-contacts
+
+**Categoria**: outro
+
+**Palavras-chave**: list-contacts
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a list-contacts
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /private
+
+Endpoint para private
+
+### GET /version
+
+Endpoint para version
+
+### GET /type
+
+Endpoint para type
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /dependencies
+
+Endpoint para dependencies
+
+### GET /devDependencies
+
+Endpoint para devDependencies
+
+
+---
+
+# lista-de-contatos_tsconfig.node.json
+
+**Descrição Original**: API para lista-de-contatos_tsconfig.node.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para lista-de-contatos_tsconfig.node.json
+
+**Categoria**: outro
+
+**Palavras-chave**: lista-de-contatos_tsconfig.node.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a lista-de-contatos_tsconfig.node.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /compilerOptions
+
+Endpoint para compilerOptions
+
+### GET /include
+
+Endpoint para include
+
+
+---
+
+# 8_chalk
+
+**Descrição Original**: API para 8_chalk com 5 endpoints (GET)
+
+**Propósito Gemini**: API para 8_chalk
+
+**Categoria**: outro
+
+**Palavras-chave**: 8_chalk
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a 8_chalk
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /lockfileVersion
+
+Endpoint para lockfileVersion
+
+### GET /requires
+
+Endpoint para requires
+
+### GET /packages
+
+Endpoint para packages
+
+
+---
+
+# 8_chalk
+
+**Descrição Original**: API para 8_chalk com 8 endpoints (GET)
+
+**Propósito Gemini**: API para 8_chalk
+
+**Categoria**: outro
+
+**Palavras-chave**: 8_chalk
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a 8_chalk
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /main
+
+Endpoint para main
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /author
+
+Endpoint para author
+
+### GET /license
+
+Endpoint para license
+
+### GET /description
+
+Endpoint para description
+
+### GET /dependencies
+
+Endpoint para dependencies
+
+
+---
+
+# 02-simulador-kart
+
+**Descrição Original**: API para 02-simulador-kart com 8 endpoints (GET)
+
+**Propósito Gemini**: API para 02-simulador-kart
+
+**Categoria**: outro
+
+**Palavras-chave**: 02-simulador-kart
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a 02-simulador-kart
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /main
+
+Endpoint para main
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /keywords
+
+Endpoint para keywords
+
+### GET /author
+
+Endpoint para author
+
+### GET /license
+
+Endpoint para license
+
+### GET /description
+
+Endpoint para description
+
+
+---
+
+# black-panther-page
+
+**Descrição Original**: Landing page do filme do pantera negra
+
+**Propósito Gemini**: API para black-panther-page
+
+**Categoria**: outro
+
+**Palavras-chave**: black-panther-page
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a black-panther-page
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /description
+
+Endpoint para description
+
+### GET /main
+
+Endpoint para main
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /author
+
+Endpoint para author
+
+### GET /license
+
+Endpoint para license
+
+### GET /devDependencies
+
+Endpoint para devDependencies
+
+
+---
+
+# laravel/laravel
+
+**Descrição Original**: The Laravel Framework.
+
+**Propósito Gemini**: API para laravel/laravel
+
+**Categoria**: outro
+
+**Palavras-chave**: laravel/laravel
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a laravel/laravel
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /type
+
+Endpoint para type
+
+### GET /description
+
+Endpoint para description
+
+### GET /keywords
+
+Endpoint para keywords
+
+### GET /license
+
+Endpoint para license
+
+### GET /require
+
+Endpoint para require
+
+### GET /require-dev
+
+Endpoint para require-dev
+
+### GET /config
+
+Endpoint para config
+
+### GET /extra
+
+Endpoint para extra
+
+### GET /autoload
+
+Endpoint para autoload
+
+### GET /autoload-dev
+
+Endpoint para autoload-dev
+
+### GET /minimum-stability
+
+Endpoint para minimum-stability
+
+### GET /prefer-stable
+
+Endpoint para prefer-stable
+
+### GET /scripts
+
+Endpoint para scripts
+
+
+---
+
+# teste_package.json
+
+**Descrição Original**: API para teste_package.json com 3 endpoints (GET)
+
+**Propósito Gemini**: API para teste_package.json
+
+**Categoria**: outro
+
+**Palavras-chave**: teste_package.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a teste_package.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /private
+
+Endpoint para private
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /devDependencies
+
+Endpoint para devDependencies
+
+
+---
+
+# to-do-list-react_.eslintrc.json
+
+**Descrição Original**: API para to-do-list-react_.eslintrc.json com 8 endpoints (GET)
+
+**Propósito Gemini**: API para to-do-list-react_.eslintrc.json
+
+**Categoria**: outro
+
+**Palavras-chave**: to-do-list-react_.eslintrc.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a to-do-list-react_.eslintrc.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /env
+
+Endpoint para env
+
+### GET /extends
+
+Endpoint para extends
+
+### GET /overrides
+
+Endpoint para overrides
+
+### GET /parser
+
+Endpoint para parser
+
+### GET /parserOptions
+
+Endpoint para parserOptions
+
+### GET /plugins
+
+Endpoint para plugins
+
+### GET /rules
+
+Endpoint para rules
+
+### GET /settings
+
+Endpoint para settings
+
+
+---
+
+# lista-de-tarefas-react
+
+**Descrição Original**: API para lista-de-tarefas-react com 5 endpoints (GET)
+
+**Propósito Gemini**: API para lista-de-tarefas-react
+
+**Categoria**: outro
+
+**Palavras-chave**: lista-de-tarefas-react
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a lista-de-tarefas-react
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /lockfileVersion
+
+Endpoint para lockfileVersion
+
+### GET /requires
+
+Endpoint para requires
+
+### GET /packages
+
+Endpoint para packages
+
+
+---
+
+# lista-de-tarefas-react
+
+**Descrição Original**: API para lista-de-tarefas-react com 8 endpoints (GET)
+
+**Propósito Gemini**: API para lista-de-tarefas-react
+
+**Categoria**: outro
+
+**Palavras-chave**: lista-de-tarefas-react
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a lista-de-tarefas-react
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /name
+
+Endpoint para name
+
+### GET /version
+
+Endpoint para version
+
+### GET /private
+
+Endpoint para private
+
+### GET /dependencies
+
+Endpoint para dependencies
+
+### GET /scripts
+
+Endpoint para scripts
+
+### GET /eslintConfig
+
+Endpoint para eslintConfig
+
+### GET /browserslist
+
+Endpoint para browserslist
+
+### GET /devDependencies
+
+Endpoint para devDependencies
+
+
+---
+
+# to-do-list-react_settings.json
+
+**Descrição Original**: API para to-do-list-react_settings.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para to-do-list-react_settings.json
+
+**Categoria**: outro
+
+**Palavras-chave**: to-do-list-react_settings.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a to-do-list-react_settings.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /editor.formatOnSave
+
+Endpoint para editor.formatOnSave
+
+### GET /editor.codeActionsOnSave
+
+Endpoint para editor.codeActionsOnSave
+
+
+---
+
+# to-do-list-react_tsconfig.json
+
+**Descrição Original**: API para to-do-list-react_tsconfig.json com 2 endpoints (GET)
+
+**Propósito Gemini**: API para to-do-list-react_tsconfig.json
+
+**Categoria**: outro
+
+**Palavras-chave**: to-do-list-react_tsconfig.json
+
+**Funcionalidades**:
+- Funcionalidades relacionadas a to-do-list-react_tsconfig.json
+
+**Casos de Uso**:
+- Uso geral
+
+**Complexidade**: média
+
+## Endpoints
+
+### GET /compilerOptions
+
+Endpoint para compilerOptions
+
+### GET /include
+
+Endpoint para include
+
+
+---
+

@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Finder - Buscador Semântico de APIs</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .search-container {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        #search-input {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+        }
+        #search-button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #search-button:hover {
+            background-color: #2980b9;
+        }
+        #update-repos-button, #rebuild-catalog-button {
+            padding: 10px 20px;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-left: 10px;
+        }
+        #update-repos-button {
+            background-color: #2ecc71;
+        }
+        #update-repos-button:hover {
+            background-color: #27ae60;
+        }
+        #rebuild-catalog-button {
+            background-color: #e74c3c;
+        }
+        #rebuild-catalog-button:hover {
+            background-color: #c0392b;
+        }
+        #results {
+            margin-top: 30px;
+        }
+        .api-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .best-match {
+            border: 2px solid #2ecc71;
+            position: relative;
+        }
+        .best-match-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .match-explanation {
+            background-color: #e8f8f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid #2ecc71;
+        }
+        .usage-example {
+            background-color: #f7f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            border-left: 4px solid #3498db;
+        }
+        .toggle-details {
+            background-color: #f39c12;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 15px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .toggle-details:hover {
+            background-color: #e67e22;
+        }
+        .api-details {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #ddd;
+        }
+        .api-name {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        .api-description {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+        .api-relevance {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .endpoints-title {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .endpoints {
+            margin-top: 10px;
+        }
+        .endpoint {
+            background-color: #f9f9f9;
+            border-left: 3px solid #3498db;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .endpoint-method {
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .endpoint-path {
+            color: #3498db;
+            font-family: monospace;
+        }
+        .endpoint-description {
+            margin-top: 5px;
+            color: #7f8c8d;
+        }
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+            color: #7f8c8d;
+            display: none;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .view-docs-button {
+            background-color: #9b59b6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 15px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .view-docs-button:hover {
+            background-color: #8e44ad;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 900px;
+            border-radius: 8px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .schema-section {
+            margin-top: 20px;
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .schema-title {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        pre {
+            background-color: #f1f1f1;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>API Finder - Buscador Semântico de APIs</h1>
+    
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="Descreva a API que você está procurando...">
+        <button id="search-button">Buscar</button>
+        <button id="update-repos-button" title="Atualizar repositórios do GitHub">Atualizar Repos</button>
+        <button id="rebuild-catalog-button" title="Reconstruir catálogo de APIs">Reconstruir Catálogo</button>
+    </div>
+    
+    <div id="loading" class="loading">Buscando APIs relevantes...</div>
+    <div id="repo-loading" class="loading">Atualizando repositórios do GitHub...</div>
+    <div id="catalog-loading" class="loading">Reconstruindo catálogo de APIs...</div>
+    <div id="error" class="error"></div>
+    <div id="repo-status" style="margin-top: 10px; font-size: 14px; color: #666;"></div>
+    <div id="catalog-status" style="margin-top: 10px; font-size: 14px; color: #666;"></div>
+    
+    <div id="results"></div>
+    
+    <!-- Modal para documentação completa -->
+    <div id="documentation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="documentation-content"></div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('search-input');
+            const searchButton = document.getElementById('search-button');
+            const updateReposButton = document.getElementById('update-repos-button');
+            const rebuildCatalogButton = document.getElementById('rebuild-catalog-button');
+            const resultsContainer = document.getElementById('results');
+            const loadingElement = document.getElementById('loading');
+            const repoLoadingElement = document.getElementById('repo-loading');
+            const catalogLoadingElement = document.getElementById('catalog-loading');
+            const errorElement = document.getElementById('error');
+            const repoStatusElement = document.getElementById('repo-status');
+            const catalogStatusElement = document.getElementById('catalog-status');
+            const modal = document.getElementById('documentation-modal');
+            const modalContent = document.getElementById('documentation-content');
+            const closeBtn = document.getElementsByClassName('close')[0];
+            
+            // Fechar modal quando clicar no X
+            closeBtn.onclick = function() {
+                modal.style.display = "none";
+            }
+            
+            // Fechar modal quando clicar fora dele
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+            
+            searchButton.addEventListener('click', searchAPIs);
+            updateReposButton.addEventListener('click', updateRepositories);
+            rebuildCatalogButton.addEventListener('click', rebuildCatalog);
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchAPIs();
+                }
+            });
+            
+            // Função para mostrar documentação completa
+            function showDocumentation(apiId) {
+                // Mostrar loading no modal
+                modalContent.innerHTML = '<div class="loading" style="display:block;">Carregando documentação completa...</div>';
+                modal.style.display = "block";
+                
+                // Fazer requisição para obter documentação completa
+                fetch(`http://localhost:5000/api/documentation/${apiId}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro ao carregar documentação');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Renderizar documentação completa
+                    const api = data.api;
+                    
+                    let endpointsHtml = '';
+                    if (api.endpoints && api.endpoints.length > 0) {
+                        endpointsHtml = `
+                            <h3 class="endpoints-title">Endpoints Detalhados:</h3>
+                            <div class="endpoints">
+                                ${api.endpoints.map(endpoint => `
+                                    <div class="endpoint">
+                                        <div>
+                                            <span class="endpoint-method">${endpoint.method || 'GET'}</span>
+                                            <span class="endpoint-path">${endpoint.path}</span>
+                                        </div>
+                                        <div class="endpoint-description">${endpoint.description || 'Sem descrição'}</div>
+                                        ${endpoint.parameters ? `
+                                            <div style="margin-top: 10px;">
+                                                <strong>Parâmetros:</strong>
+                                                <ul>
+                                                    ${endpoint.parameters.map(param => `
+                                                        <li>
+                                                            <code>${param.name}</code> (${param.type || 'string'})
+                                                            ${param.required ? '<span style="color: #e74c3c;">*obrigatório</span>' : ''}
+                                                            - ${param.description || 'Sem descrição'}
+                                                        </li>
+                                                    `).join('')}
+                                                </ul>
+                                            </div>
+                                        ` : ''}
+                                        ${endpoint.responses ? `
+                                            <div style="margin-top: 10px;">
+                                                <strong>Respostas:</strong>
+                                                <ul>
+                                                    ${Object.entries(endpoint.responses).map(([code, response]) => `
+                                                        <li>
+                                                            <code>${code}</code> - ${response.description || 'Sem descrição'}
+                                                        </li>
+                                                    `).join('')}
+                                                </ul>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+                    
+                    // Renderizar schemas se existirem
+                    let schemasHtml = '';
+                    if (api.schemas && Object.keys(api.schemas).length > 0) {
+                        schemasHtml = `
+                            <div class="schema-section">
+                                <h3 class="schema-title">Schemas:</h3>
+                                ${Object.entries(api.schemas).map(([name, schema]) => `
+                                    <div style="margin-bottom: 15px;">
+                                        <h4>${name}</h4>
+                                        <pre>${JSON.stringify(schema, null, 2)}</pre>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+                    
+                    modalContent.innerHTML = `
+                        <h2>${api.name}</h2>
+                        <p><strong>Versão:</strong> ${api.version || 'N/A'}</p>
+                        <p>${api.description}</p>
+                        ${endpointsHtml}
+                        ${schemasHtml}
+                    `;
+                })
+                .catch(error => {
+                    modalContent.innerHTML = `<div class="error" style="display:block;">Erro ao carregar documentação: ${error.message}</div>`;
+                });
+            }
+            
+            function rebuildCatalog() {
+                // Limpar resultados anteriores
+                catalogStatusElement.textContent = '';
+                hideError();
+                showCatalogLoading();
+                
+                // Fazer requisição para reconstruir o catálogo
+                fetch('http://localhost:5000/api/rebuild-catalog', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro na requisição');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    hideCatalogLoading();
+                    if (data.status === 'success') {
+                        const apiCount = data.apis ? data.apis.length : 0;
+                        catalogStatusElement.innerHTML = `<div class="success">Catálogo reconstruído com sucesso! ${apiCount} APIs encontradas.</div>`;
+                    } else {
+                        showError(`Erro ao reconstruir catálogo: ${data.message || 'Erro desconhecido'}`);
+                    }
+                })
+                .catch(error => {
+                    hideCatalogLoading();
+                    showError(`Erro ao reconstruir catálogo: ${error.message}`);
+                });
+            }
+            
+            function updateRepositories() {
+                // Limpar resultados anteriores
+                repoStatusElement.textContent = '';
+                hideError();
+                showRepoLoading();
+                
+                // Fazer requisição para atualizar repositórios
+                fetch('http://localhost:5000/api/update-repos', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro na requisição');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    hideRepoLoading();
+                    if (data.status === 'success') {
+                        const repoCount = data.repos ? data.repos.length : 0;
+                        repoStatusElement.textContent = `Repositórios atualizados com sucesso! (${repoCount} repositórios)`;
+                    } else {
+                        repoStatusElement.textContent = data.message || 'Repositórios atualizados com sucesso!';
+                    }
+                })
+                .catch(error => {
+                    hideRepoLoading();
+                    showError('Erro ao atualizar repositórios: ' + error.message);
+                    console.error('Erro:', error);
+                });
+            }
+            
+            function showRepoLoading() {
+                repoLoadingElement.style.display = 'block';
+            }
+            
+            function hideRepoLoading() {
+                repoLoadingElement.style.display = 'none';
+            }
+            
+            function showCatalogLoading() {
+                catalogLoadingElement.style.display = 'block';
+            }
+            
+            function hideCatalogLoading() {
+                catalogLoadingElement.style.display = 'none';
+            }
+            
+            function searchAPIs() {
+                const query = searchInput.value.trim();
+                
+                if (!query) {
+                    showError('Por favor, digite o que você está procurando.');
+                    return;
+                }
+                
+                // Limpar resultados anteriores
+                resultsContainer.innerHTML = '';
+                hideError();
+                showLoading();
+                
+                // Fazer requisição para o backend
+                fetch('http://localhost:5000/api/search', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ query: query })
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro na requisição');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    hideLoading();
+                    displayResults(data.results);
+                })
+                .catch(error => {
+                    hideLoading();
+                    showError('Erro ao buscar APIs: ' + error.message);
+                    console.error('Erro:', error);
+                });
+            }
+            
+            function displayResults(apis) {
+                if (!apis || apis.length === 0) {
+                    resultsContainer.innerHTML = '<p>Nenhuma API encontrada para sua busca.</p>';
+                    return;
+                }
+                
+                apis.forEach(api => {
+                    const apiCard = document.createElement('div');
+                    apiCard.className = 'api-card';
+                    
+                    const apiName = document.createElement('div');
+                    apiName.className = 'api-name';
+                    apiName.textContent = api.name;
+                    
+                    const apiDescription = document.createElement('div');
+                    apiDescription.className = 'api-description';
+                    apiDescription.textContent = api.description;
+                    
+                    const apiRelevance = document.createElement('div');
+                    apiRelevance.className = 'api-relevance';
+                    apiRelevance.textContent = 'Relevância: ' + api.relevance;
+                    
+                    apiCard.appendChild(apiName);
+                    apiCard.appendChild(apiDescription);
+                    apiCard.appendChild(apiRelevance);
+                    
+                    if (api.endpoints && api.endpoints.length > 0) {
+                        const endpointsTitle = document.createElement('div');
+                        endpointsTitle.textContent = 'Endpoints principais:';
+                        endpointsTitle.className = 'endpoints-title';
+                        apiCard.appendChild(endpointsTitle);
+                        
+                        const endpointsContainer = document.createElement('div');
+                        endpointsContainer.className = 'endpoints';
+                        
+                        api.endpoints.forEach(endpoint => {
+                            const endpointElement = document.createElement('div');
+                            endpointElement.className = 'endpoint';
+                            
+                            const methodSpan = document.createElement('span');
+                            methodSpan.className = 'endpoint-method';
+                            methodSpan.textContent = endpoint.method || 'GET';
+                            
+                            const pathSpan = document.createElement('span');
+                            pathSpan.className = 'endpoint-path';
+                            pathSpan.textContent = ' ' + endpoint.path;
+                            
+                            const descriptionDiv = document.createElement('div');
+                            descriptionDiv.className = 'endpoint-description';
+                            descriptionDiv.textContent = endpoint.description;
+                            
+                            endpointElement.appendChild(methodSpan);
+                            endpointElement.appendChild(pathSpan);
+                            endpointElement.appendChild(descriptionDiv);
+                            
+                            endpointsContainer.appendChild(endpointElement);
+                        });
+                        
+                        apiCard.appendChild(endpointsContainer);
+                    }
+                    
+                    // Adicionar botão para ver documentação completa
+                    const viewDocsButton = document.createElement('button');
+                    viewDocsButton.className = 'view-docs-button';
+                    viewDocsButton.textContent = 'Ver Documentação Completa';
+                    viewDocsButton.addEventListener('click', function() {
+                        showDocumentation(api.id);
+                    });
+                    apiCard.appendChild(viewDocsButton);
+                    
+                    resultsContainer.appendChild(apiCard);
+                });
+            }
+            
+            function showLoading() {
+                loadingElement.style.display = 'block';
+            }
+            
+            function hideLoading() {
+                loadingElement.style.display = 'none';
+            }
+            
+            function showError(message) {
+                errorElement.textContent = message;
+                errorElement.style.display = 'block';
+            }
+            
+            function hideError() {
+                errorElement.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
